@@ -1,0 +1,29 @@
+{
+  "name": "invst_track",
+  "version": "1.0.0",
+  "description": "This is simple web app that helps users to keep their record of expenses",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "author": "Abhishek Kumar Kushwaha",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "ejs": "^6.0.1",
+    "exceljs": "^4.4.0",
+    "express": "^5.2.1",
+    "express-ejs-layouts": "^2.5.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.8.1",
+    "nodemon": "^3.1.14",
+    "path": "^0.12.7",
+    "pdfkit": "^0.19.1"
+  }
+}
