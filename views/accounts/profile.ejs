@@ -1,0 +1,201 @@
+<div class="container-fluid">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8 col-xl-7">
+
+            <div class="card border-0 shadow-lg rounded-4">
+
+                <!-- Header -->
+
+                <div class="card-header bg-dark text-white text-center py-4 rounded-top-4">
+
+                    <div class="mb-2">
+
+                        <i class="bi bi-person-circle" style="font-size:4rem;"></i>
+
+                    </div>
+
+                    <h3 class="mb-1">
+
+                        <%= user.name && user.name.trim() ? user.name : user.username %>
+
+                    </h3>
+
+                    <small class="text-light">
+
+                        Manage your personal information
+
+                    </small>
+
+                </div>
+
+                <!-- Body -->
+
+                <div class="card-body p-4">
+
+                    <% if (success) { %>
+
+                        <div class="alert alert-success">
+
+                            <%= success %>
+
+                        </div>
+
+                    <% } %>
+
+                    <% if (error) { %>
+
+                        <div class="alert alert-danger">
+
+                            <%= error %>
+
+                        </div>
+
+                    <% } %>
+
+                    <form action="/user/profile" method="POST">
+
+                        <!-- Full Name -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+
+                                Full Name
+
+                            </label>
+
+                            <input
+                                type="text"
+                                name="name"
+                                class="form-control"
+                                placeholder="Enter your full name"
+                                value="<%= user.name || '' %>">
+
+                        </div>
+
+                        <!-- Username -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+
+                                Username
+
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="<%= user.username %>"
+                                readonly>
+
+                            <div class="form-text">
+
+                                Username cannot be changed.
+
+                            </div>
+
+                        </div>
+
+                        <!-- Email -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+
+                                Email Address
+
+                            </label>
+
+                            <input
+                                type="email"
+                                name="email"
+                                class="form-control"
+                                placeholder="Enter email"
+                                value="<%= user.email %>"
+                                required>
+
+                        </div>
+
+                        <!-- Joined Date -->
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+
+                                Member Since
+
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="<%= new Date(user.createdAt).toLocaleDateString('en-IN', {
+                                    day: '2-digit',
+                                    month: 'long',
+                                    year: 'numeric'
+                                }) %>"
+                                readonly>
+
+                        </div>
+
+                        <div class="d-grid">
+
+                            <button
+                                type="submit"
+                                class="btn btn-dark btn-lg rounded-3">
+
+                                <i class="bi bi-check-circle me-2"></i>
+
+                                Save Changes
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+.form-control,
+.form-select,
+textarea{
+    border-radius:12px;
+    padding:12px 15px;
+    border:1px solid #ced4da;
+    transition:.3s;
+}
+
+.form-control:focus,
+.form-select:focus,
+textarea:focus{
+    border-color:#212529;
+    box-shadow:0 0 0 .2rem rgba(33,37,41,.15);
+}
+
+.card{
+    overflow:hidden;
+    border-radius:20px;
+}
+
+.btn-dark{
+    transition:.25s;
+}
+
+.btn-dark:hover{
+    transform:translateY(-2px);
+}
+
+</style>

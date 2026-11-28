@@ -1,0 +1,241 @@
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="card border-0 shadow rounded-4">
+
+            <div class="card-header bg-white py-4">
+
+                <h3 class="mb-1 fw-bold">
+
+                    <% if (expense) { %>
+                        <i class="bi bi-pencil-square me-2"></i>Edit Expense
+                    <% } else { %>
+                        <i class="bi bi-plus-circle me-2"></i>Add New Expense
+                    <% } %>
+
+                </h3>
+
+                <p class="text-muted mb-0">
+                    Fill in the expense details below.
+                </p>
+
+            </div>
+
+            <div class="card-body p-4">
+
+                <form
+                    action="<%= user && expense ? '/user/expenses/update/' + expense._id : '/user/expenses/create' %>"
+                    method="POST">
+
+                    <div class="row g-4">
+
+                        <!-- Title -->
+                        <div class="col-md-8">
+
+                            <label class="form-label fw-semibold">
+                                Title
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                name="title"
+                                placeholder="Enter expense title"
+                                value="<%= expense ? expense.title : '' %>"
+                                required>
+
+                        </div>
+
+                        <!-- Amount -->
+                        <div class="col-md-4">
+
+                            <label class="form-label fw-semibold">
+                                Amount
+                            </label>
+
+                            <input
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                class="form-control"
+                                name="amount"
+                                placeholder="0.00"
+                                value="<%= expense ? expense.amount : '' %>"
+                                required>
+
+                        </div>
+
+                        <!-- Category -->
+                        <div class="col-md-6">
+
+                            <label class="form-label fw-semibold">
+                                Category
+                            </label>
+
+                            <select class="form-select" name="category" required>
+
+                                <option value="">Select Category</option>
+
+                                <option value="Food" <%= expense?.category === 'Food' ? 'selected' : '' %>>
+                                    Food
+                                </option>
+
+                                <option value="Travel" <%= expense?.category === 'Travel' ? 'selected' : '' %>>
+                                    Travel
+                                </option>
+
+                                <option value="Shopping" <%= expense?.category === 'Shopping' ? 'selected' : '' %>>
+                                    Shopping
+                                </option>
+
+                                <option value="Bills" <%= expense?.category === 'Bills' ? 'selected' : '' %>>
+                                    Bills
+                                </option>
+
+                                <option value="Entertainment" <%= expense?.category === 'Entertainment' ? 'selected' : '' %>>
+                                    Entertainment
+                                </option>
+
+                                <option value="Health" <%= expense?.category === 'Health' ? 'selected' : '' %>>
+                                    Health
+                                </option>
+
+                                <option value="Education" <%= expense?.category === 'Education' ? 'selected' : '' %>>
+                                    Education
+                                </option>
+
+                                <option value="Other" <%= expense?.category === 'Other' ? 'selected' : '' %>>
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="col-md-6">
+
+                            <label class="form-label fw-semibold">
+                                Payment Method
+                            </label>
+
+                            <select class="form-select" name="payment_method" required>
+
+                                <option value="">Select Payment Method</option>
+
+                                <option value="Cash" <%= expense?.payment_method === 'Cash' ? 'selected' : '' %>>
+                                    Cash
+                                </option>
+
+                                <option value="UPI" <%= expense?.payment_method === 'UPI' ? 'selected' : '' %>>
+                                    UPI
+                                </option>
+
+                                <option value="Card" <%= expense?.payment_method === 'Card' ? 'selected' : '' %>>
+                                    Card
+                                </option>
+
+                                <option value="Bank Transfer" <%= expense?.payment_method === 'Bank Transfer' ? 'selected' : '' %>>
+                                    Bank Transfer
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Expense Date -->
+                        <div class="col-md-6">
+
+                            <label class="form-label fw-semibold">
+                                Expense Date
+                            </label>
+
+                            <input
+                                type="date"
+                                class="form-control"
+                                name="expense_date"
+                                value="<%= expense && expense.expense_date ? new Date(expense.expense_date).toISOString().split('T')[0] : '' %>"
+                                required>
+
+                        </div>
+
+                        <!-- Description -->
+                        <div class="col-12">
+
+                            <label class="form-label fw-semibold">
+                                Description
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                rows="4"
+                                name="description"
+                                placeholder="Write something about this expense..."><%= expense ? expense.description : '' %></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-5">
+
+                        <a href="/user/expenses"
+                           class="btn btn-outline-secondary px-4">
+
+                            <i class="bi bi-arrow-left me-2"></i>
+
+                            Cancel
+
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="btn btn-dark px-4">
+
+                            <i class="bi bi-check-circle me-2"></i>
+
+                            <%= expense ? 'Update Expense' : 'Save Expense' %>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+.card{
+    border-radius:20px;
+}
+
+.card-header{
+    border-bottom:1px solid #eee;
+}
+
+.form-control,
+.form-select,
+textarea{
+    border-radius:10px;
+    padding:10px 14px;
+}
+
+.form-control:focus,
+.form-select:focus,
+textarea:focus{
+    border-color:#212529;
+    box-shadow:0 0 0 .2rem rgba(33,37,41,.15);
+}
+
+.btn{
+    border-radius:10px;
+}
+
+</style>

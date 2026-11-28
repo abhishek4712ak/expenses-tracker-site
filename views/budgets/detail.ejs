@@ -1,0 +1,145 @@
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-header bg-dark text-white py-3">
+                <h4 class="mb-0">
+                    <i class="bi bi-wallet2 me-2"></i>
+                    <%= budget.name %>
+                </h4>
+            </div>
+
+            <div class="card-body p-4">
+
+                <div class="row mb-3">
+
+                    <div class="col-md-4 fw-semibold">
+                        <i class="bi bi-cash-stack me-2"></i>
+                        Budget Amount
+                    </div>
+
+                    <div class="col-md-8">
+                        ₹<%= Number(budget.amount).toFixed(2) %>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="row mb-3">
+
+                    <div class="col-md-4 fw-semibold">
+                        <i class="bi bi-calendar-event me-2"></i>
+                        Budget Period
+                    </div>
+
+                    <div class="col-md-8">
+                        <%= new Date(budget.start_date).toLocaleDateString() %>
+                        <strong>to</strong>
+                        <%= new Date(budget.end_date).toLocaleDateString() %>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="row mb-3">
+
+                    <div class="col-md-4 fw-semibold">
+                        <i class="bi bi-graph-up-arrow me-2"></i>
+                        Amount Spent
+                    </div>
+
+                    <div class="col-md-8 text-danger">
+                        ₹<%= Number(budget.spent_amount || 0).toFixed(2) %>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="row mb-3">
+
+                    <div class="col-md-4 fw-semibold">
+                        <i class="bi bi-piggy-bank me-2"></i>
+                        Remaining Amount
+                    </div>
+
+                    <div class="col-md-8 text-success">
+                        ₹<%= Number(budget.remaining_amount || (budget.amount - (budget.spent_amount || 0))).toFixed(2) %>
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <div class="row mb-4">
+
+                    <div class="col-md-4 fw-semibold">
+                        <i class="bi bi-journal-text me-2"></i>
+                        Notes
+                    </div>
+
+                    <div class="col-md-8">
+                        <%= budget.notes || "No notes available." %>
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-between">
+
+                    <a href="/user/budgets" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Back
+                    </a>
+
+                    <div>
+
+                        <a href="/user/budgets/edit/<%= budget._id %>" class="btn btn-dark me-2">
+                            <i class="bi bi-pencil-square me-2"></i>
+                            Edit
+                        </a>
+
+                        <a href="/user/budgets/delete/<%= budget._id %>"
+                           class="btn btn-danger"
+                           onclick="return confirm('Are you sure you want to delete this budget?')">
+
+                            <i class="bi bi-trash me-2"></i>
+                            Delete
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+.card{
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.card-header{
+    border-bottom:none;
+}
+
+.btn{
+    border-radius:10px;
+}
+
+hr{
+    opacity:.15;
+}
+
+</style>

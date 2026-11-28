@@ -1,0 +1,491 @@
+<div class="row g-4">
+
+    <!-- Report Filter Form -->
+    <div class="col-lg-4">
+
+        <div class="card border-0 shadow rounded-4">
+
+            <div class="card-header bg-white py-3">
+                <h5 class="fw-bold mb-0">
+                    <i class="bi bi-funnel me-2"></i>
+                    Generate Report
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                <form action="/user/reports" method="GET">
+
+                    <div class="mb-3">
+
+                        <label class="form-label fw-semibold">
+                            <i class="bi bi-calendar-range me-1"></i>
+                            Report Period
+                        </label>
+
+                        <select name="range" id="range" class="form-select">
+
+                            <option value="today" <%= query?.range=="today"?"selected":"" %>>
+                                Daily
+                            </option>
+
+                            <option value="week" <%= query?.range=="week"?"selected":"" %>>
+                                Weekly
+                            </option>
+
+                            <option value="month" <%= query?.range=="month"?"selected":"" %>>
+                                Monthly
+                            </option>
+
+                            <option value="quarter" <%= query?.range=="quarter"?"selected":"" %>>
+                                Quarterly
+                            </option>
+
+                            <option value="halfyear" <%= query?.range=="halfyear"?"selected":"" %>>
+                                Half-Yearly
+                            </option>
+
+                            <option value="year" <%= query?.range=="year"?"selected":"" %>>
+                                Yearly
+                            </option>
+
+                            <option value="custom" <%= query?.range=="custom"?"selected":"" %>>
+                                Custom Date Range
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div id="customDates" class="<%= query?.range==='custom' ? '' : 'd-none' %>">
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                From Date
+                            </label>
+
+                            <input
+                                type="date"
+                                name="from_date"
+                                class="form-control"
+                                value="<%= query?.from_date || '' %>">
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                To Date
+                            </label>
+
+                            <input
+                                type="date"
+                                name="to_date"
+                                class="form-control"
+                                value="<%= query?.to_date || '' %>">
+
+                        </div>
+
+                    </div>
+
+                    <button class="btn btn-dark w-100 mb-2">
+
+                        <i class="bi bi-bar-chart-line me-2"></i>
+
+                        Generate Report
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Report Results -->
+    <div class="col-lg-8">
+
+        <% if (report) { %>
+
+            <!-- Summary Cards -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body py-3">
+                            <small class="text-muted">Total Expenses</small>
+                            <h3 class="fw-bold text-danger mt-1">
+                                ₹<%= Number(report.totalExpenses).toFixed(2) %>
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body py-3">
+                            <small class="text-muted">Transactions</small>
+                            <h3 class="fw-bold text-primary mt-1">
+                                <%= report.totalCount %>
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body py-3">
+                            <small class="text-muted">Avg. per Transaction</small>
+                            <h3 class="fw-bold text-success mt-1">
+                                ₹<%= Number(report.totalCount > 0 ? (report.totalExpenses / report.totalCount) : 0).toFixed(2) %>
+                            </h3>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Period Info & Download Buttons -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+
+                <div>
+                    <span class="badge bg-dark fs-6 px-3 py-2">
+                        <i class="bi bi-calendar3 me-1"></i>
+                        <%= new Date(report.start).toLocaleDateString() %>
+                        <span class="mx-1">→</span>
+                        <%= new Date(report.end).toLocaleDateString() %>
+                    </span>
+                </div>
+
+                <div class="mt-2 mt-md-0">
+                    <a href="/user/reports/download/pdf?range=<%= query?.range || 'month' %>&from_date=<%= query?.from_date || '' %>&to_date=<%= query?.to_date || '' %>"
+                       class="btn btn-danger btn-sm me-2">
+                        <i class="bi bi-filetype-pdf me-1"></i>
+                        Download PDF
+                    </a>
+                    <a href="/user/reports/download/excel?range=<%= query?.range || 'month' %>&from_date=<%= query?.from_date || '' %>&to_date=<%= query?.to_date || '' %>"
+                       class="btn btn-success btn-sm">
+                        <i class="bi bi-file-earmark-excel me-1"></i>
+                        Download Excel
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Category Breakdown -->
+            <% if (report.categoryBreakdown && report.categoryBreakdown.length > 0) { %>
+
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+                    <div class="card-header bg-white py-3 fw-bold">
+                        <i class="bi bi-pie-chart me-2"></i>
+                        Expenses by Category
+                    </div>
+
+                    <div class="card-body p-0">
+
+                        <div class="table-responsive">
+
+                            <table class="table table-hover align-middle mb-0">
+
+                                <thead class="table-light">
+
+                                    <tr>
+                                        <th>Category</th>
+                                        <th>Amount</th>
+                                        <th>Percentage</th>
+                                        <th>Transactions</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                <% report.categoryBreakdown.forEach(cat => { %>
+
+                                    <% const pct = report.totalExpenses > 0 ? ((cat.total / report.totalExpenses) * 100) : 0; %>
+
+                                    <tr>
+                                        <td>
+                                            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">
+                                                <%= cat._id %>
+                                            </span>
+                                        </td>
+                                        <td class="fw-bold">
+                                            ₹<%= Number(cat.total).toFixed(2) %>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="progress flex-grow-1 me-2" style="height:8px;max-width:120px;">
+                                                    <div class="progress-bar bg-primary" style="width:<%= pct %>%"></div>
+                                                </div>
+                                                <small class="text-muted"><%= pct.toFixed(1) %>%</small>
+                                            </div>
+                                        </td>
+                                        <td><%= cat.count %></td>
+                                    </tr>
+
+                                <% }) %>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <% } %>
+
+            <!-- Payment Method Breakdown -->
+            <% if (report.paymentBreakdown && report.paymentBreakdown.length > 0) { %>
+
+                <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+                    <div class="card-header bg-white py-3 fw-bold">
+                        <i class="bi bi-credit-card me-2"></i>
+                        Expenses by Payment Method
+                    </div>
+
+                    <div class="card-body p-0">
+
+                        <div class="table-responsive">
+
+                            <table class="table table-hover align-middle mb-0">
+
+                                <thead class="table-light">
+
+                                    <tr>
+                                        <th>Method</th>
+                                        <th>Amount</th>
+                                        <th>Transactions</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                <% report.paymentBreakdown.forEach(pm => { %>
+
+                                    <tr>
+                                        <td>
+                                            <span class="badge bg-success bg-opacity-10 text-success px-3 py-2">
+                                                <%= pm._id %>
+                                            </span>
+                                        </td>
+                                        <td class="fw-bold">
+                                            ₹<%= Number(pm.total).toFixed(2) %>
+                                        </td>
+                                        <td><%= pm.count %></td>
+                                    </tr>
+
+                                <% }) %>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <% } %>
+
+            <!-- Transaction Details -->
+            <% if (report.expenses && report.expenses.length > 0) { %>
+
+                <div class="card border-0 shadow rounded-4">
+
+                    <div class="card-header bg-white py-3 fw-bold">
+                        <i class="bi bi-receipt me-2"></i>
+                        Transaction Details
+                        <span class="badge bg-dark ms-2"><%= report.expenses.length %></span>
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle mb-0">
+
+                            <thead class="table-light">
+
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Payment</th>
+                                    <th>Amount</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                            <% report.expenses.forEach(exp => { %>
+
+                                <tr>
+                                    <td>
+                                        <%= new Date(exp.expense_date).toLocaleDateString() %>
+                                    </td>
+                                    <td class="fw-semibold">
+                                        <%= exp.title %>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-primary">
+                                            <%= exp.category %>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <%= exp.payment_method %>
+                                    </td>
+                                    <td class="fw-bold text-danger">
+                                        ₹<%= Number(exp.amount).toFixed(2) %>
+                                    </td>
+                                </tr>
+
+                            <% }) %>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            <% } %>
+
+        <% } else { %>
+
+            <!-- No Report Generated Yet -->
+            <div class="card border-0 shadow rounded-4">
+
+                <div class="card-body text-center py-5">
+
+                    <i class="bi bi-bar-chart-steps display-1 text-muted"></i>
+
+                    <h4 class="mt-4 fw-bold">
+                        No Report Generated
+                    </h4>
+
+                    <p class="text-muted mb-4">
+                        Select a report period and click "Generate Report" to view your expense summary.
+                    </p>
+
+                    <div class="row justify-content-center g-2">
+
+                        <div class="col-md-3 col-6">
+                            <div class="border rounded-3 p-3 bg-light">
+                                <small class="text-muted">Daily</small>
+                                <i class="bi bi-calendar-day d-block fs-3 mt-1 text-primary"></i>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <div class="border rounded-3 p-3 bg-light">
+                                <small class="text-muted">Weekly</small>
+                                <i class="bi bi-calendar-week d-block fs-3 mt-1 text-success"></i>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <div class="border rounded-3 p-3 bg-light">
+                                <small class="text-muted">Monthly</small>
+                                <i class="bi bi-calendar-month d-block fs-3 mt-1 text-warning"></i>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3 col-6">
+                            <div class="border rounded-3 p-3 bg-light">
+                                <small class="text-muted">Yearly</small>
+                                <i class="bi bi-calendar3 d-block fs-3 mt-1 text-danger"></i>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        <% } %>
+
+    </div>
+
+</div>
+
+<style>
+
+.card{
+    border-radius:18px;
+}
+
+.card-header{
+    border-bottom:1px solid #f1f1f1;
+}
+
+.form-control,
+.form-select{
+    border-radius:10px;
+    padding:10px 14px;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:#212529;
+    box-shadow:0 0 0 .2rem rgba(33,37,41,.15);
+}
+
+.btn{
+    border-radius:10px;
+}
+
+.table th{
+    font-weight:600;
+    white-space:nowrap;
+}
+
+.table td{
+    vertical-align:middle;
+}
+
+.badge{
+    font-size:.85rem;
+    padding:7px 12px;
+    border-radius:20px;
+}
+
+.progress{
+    border-radius:10px;
+}
+
+</style>
+
+<script>
+
+// Toggle custom date fields
+document.addEventListener("DOMContentLoaded", function(){
+
+    const rangeSelect = document.getElementById("range");
+    const customDates = document.getElementById("customDates");
+
+    function toggleCustomDates(){
+        if(rangeSelect.value === "custom"){
+            customDates.classList.remove("d-none");
+        }else{
+            customDates.classList.add("d-none");
+        }
+    }
+
+    rangeSelect.addEventListener("change", toggleCustomDates);
+    toggleCustomDates();
+
+});
+
+</script>

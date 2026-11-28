@@ -1,0 +1,83 @@
+<aside class="sidebar">
+
+    <a class="sidebar-brand text-decoration-none" href="/auth/dashboard">
+        <i class="bi bi-wallet2 me-2"></i>
+        Expense Tracker
+    </a>
+
+    <nav class="nav flex-column mt-4">
+
+        <a class="nav-link <% if (currentPath && currentPath.startsWith('/auth/dashboard')) { %>active<% } %>"
+           href="/auth/dashboard">
+            <i class="bi bi-house-door me-2"></i>
+            Dashboard
+        </a>
+
+        <a class="nav-link <% if (currentPath && currentPath.startsWith('/user/budgets')) { %>active<% } %>"
+           href="/user/budgets">
+            <i class="bi bi-wallet2 me-2"></i>
+            Budgets
+        </a>
+
+        <a class="nav-link <% if (currentPath && currentPath.startsWith('/user/expenses')) { %>active<% } %>"
+           href="/user/expenses">
+            <i class="bi bi-receipt me-2"></i>
+            Expenses
+        </a>
+
+        <a class="nav-link <% if (currentPath && currentPath.startsWith('/user/reports')) { %>active<% } %>"
+           href="/user/reports">
+            <i class="bi bi-bar-chart-line me-2"></i>
+            Reports
+        </a>
+
+        <a class="nav-link <% if (currentPath && currentPath.startsWith('/user/notifications')) { %>active<% } %>"
+           href="/user/notifications">
+            <i class="bi bi-bell me-2"></i>
+            Notifications
+        </a>
+
+        <% if (user) { %>
+
+            <hr class="my-3">
+
+            <a class="nav-link <% if (currentPath && currentPath.startsWith('/user/profile')) { %>active<% } %>"
+               href="/user/profile">
+                <i class="bi bi-person-circle me-2"></i>
+                My Profile
+            </a>
+
+            <a class="nav-link <% if (currentPath && currentPath.startsWith('/user/password')) { %>active<% } %>"
+               href="/auth/change-password">
+                <i class="bi bi-key me-2"></i>
+                Change Password
+            </a>
+
+            <a class="nav-link text-danger"
+               href="/auth/logout">
+                <i class="bi bi-box-arrow-right me-2"></i>
+                Logout
+            </a>
+
+        <% } else { %>
+
+            <hr class="my-3">
+
+            <a class="nav-link <% if (currentPath && currentPath.startsWith('/auth/login')) { %>active<% } %>"
+               href="/auth/login">
+                <i class="bi bi-box-arrow-in-right me-2"></i>
+                Login
+            </a>
+
+            <a class="nav-link <% if (currentPath && currentPath.startsWith('/auth/register')) { %>active<% } %>"
+               href="/auth/register">
+                <i class="bi bi-person-plus me-2"></i>
+                Register
+            </a>
+
+        <% } %>
+
+    </nav>
+
+</aside>
+

@@ -1,0 +1,228 @@
+<div class="row justify-content-center">
+
+    <div class="col-lg-8">
+
+        <div class="card shadow border-0 rounded-4">
+
+            <div class="card-header bg-dark text-white py-3">
+
+                <h4 class="mb-0">
+
+                    <% if (budget) { %>
+
+                        <i class="bi bi-pencil-square me-2"></i>
+                        Edit Budget
+
+                    <% } else { %>
+
+                        <i class="bi bi-plus-circle me-2"></i>
+                        Create New Budget
+
+                    <% } %>
+
+                </h4>
+
+            </div>
+
+            <div class="card-body p-4">
+
+                <form
+                    action="<%= budget ? '/user/budgets/update/' + budget._id : '/user/budgets/create' %>"
+                    method="POST">
+
+                    <div class="row g-4">
+
+                        <!-- Budget Name -->
+
+                        <div class="col-md-8">
+
+                            <label class="form-label fw-semibold">
+                                Budget Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="name"
+                                class="form-control"
+                                placeholder="Enter budget name"
+                                value="<%= budget ? budget.name : '' %>"
+                                required>
+
+                        </div>
+
+                        <!-- Amount -->
+
+                        <div class="col-md-4">
+
+                            <label class="form-label fw-semibold">
+                                Amount
+                            </label>
+
+                            <input
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                name="amount"
+                                class="form-control"
+                                placeholder="0.00"
+                                value="<%= budget ? budget.amount : '' %>"
+                                required>
+
+                        </div>
+
+                        <!-- Budget Type -->
+
+                        <div class="col-md-4">
+
+                            <label class="form-label fw-semibold">
+                                Budget Type
+                            </label>
+
+                            <select
+                                name="budget_type"
+                                class="form-select"
+                                required>
+
+                                <option value="">Select Type</option>
+
+                                <option value="Daily"
+                                    <%= budget?.budget_type === "Daily" ? "selected" : "" %>>
+                                    Daily
+                                </option>
+
+                                <option value="Weekly"
+                                    <%= budget?.budget_type === "Weekly" ? "selected" : "" %>>
+                                    Weekly
+                                </option>
+
+                                <option value="Monthly"
+                                    <%= budget?.budget_type === "Monthly" ? "selected" : "" %>>
+                                    Monthly
+                                </option>
+
+                                <option value="Yearly"
+                                    <%= budget?.budget_type === "Yearly" ? "selected" : "" %>>
+                                    Yearly
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Start Date -->
+
+                        <div class="col-md-4">
+
+                            <label class="form-label fw-semibold">
+                                Start Date
+                            </label>
+
+                            <input
+                                type="date"
+                                name="start_date"
+                                class="form-control"
+                                value="<%= budget && budget.start_date ? new Date(budget.start_date).toISOString().split('T')[0] : '' %>"
+                                required>
+
+                        </div>
+
+                        <!-- End Date -->
+
+                        <div class="col-md-4">
+
+                            <label class="form-label fw-semibold">
+                                End Date
+                            </label>
+
+                            <input
+                                type="date"
+                                name="end_date"
+                                class="form-control"
+                                value="<%= budget && budget.end_date ? new Date(budget.end_date).toISOString().split('T')[0] : '' %>"
+                                required>
+
+                        </div>
+
+                        <!-- Notes -->
+
+                        <div class="col-12">
+
+                            <label class="form-label fw-semibold">
+                                Notes
+                            </label>
+
+                            <textarea
+                                name="notes"
+                                rows="5"
+                                class="form-control"
+                                placeholder="Write notes here..."><%= budget ? budget.notes : '' %></textarea>
+
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+
+                        <a href="/user/budgets"
+                           class="btn btn-outline-secondary">
+
+                            <i class="bi bi-arrow-left me-2"></i>
+
+                            Cancel
+
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="btn btn-dark">
+
+                            <i class="bi bi-check-circle me-2"></i>
+
+                            <%= budget ? "Update Budget" : "Save Budget" %>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+.form-control,
+.form-select{
+    border-radius:12px;
+    padding:10px 14px;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:#212529;
+    box-shadow:0 0 0 .2rem rgba(33,37,41,.15);
+}
+
+textarea.form-control{
+    min-height:120px;
+}
+
+.card{
+    overflow:hidden;
+    border-radius:20px;
+}
+
+.btn-dark{
+    transition:.2s;
+}
+
+.btn-dark:hover{
+    transform:translateY(-2px);
+}
+
+</style>

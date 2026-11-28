@@ -1,0 +1,328 @@
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+
+    <div>
+
+        <h3 class="fw-bold mb-1">
+            Expense History
+        </h3>
+
+        <p class="text-muted mb-0">
+            Manage and track all your expenses.
+        </p>
+
+    </div>
+
+    <a href="/user/expenses/create" class="btn btn-dark mt-3 mt-md-0">
+
+        <i class="bi bi-plus-circle me-2"></i>
+
+        Add Expense
+
+    </a>
+
+</div>
+
+<!-- Search -->
+
+<div class="card shadow-sm border-0 rounded-4 mb-4">
+
+    <div class="card-body">
+
+        <form action="/user/expenses" method="GET">
+
+            <div class="row g-3">
+
+                <div class="col-md-10">
+
+                    <input
+                        type="text"
+                        name="search"
+                        value="<%= search || '' %>"
+                        class="form-control"
+                        placeholder="Search by title or category">
+
+                </div>
+
+                <div class="col-md-2 d-grid">
+
+                    <button class="btn btn-outline-dark">
+
+                        <i class="bi bi-search me-1"></i>
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Filter -->
+
+<div class="card shadow-sm border-0 rounded-4 mb-4">
+
+    <div class="card-header bg-white fw-bold">
+
+        <i class="bi bi-funnel me-2"></i>
+
+        Filter Expenses
+
+    </div>
+
+    <div class="card-body">
+
+        <form action="/user/expenses" method="GET">
+
+            <div class="row g-3">
+
+                <div class="col-md-3">
+
+                    <select class="form-select" name="filter">
+
+                        <option value="">All Dates</option>
+
+                        <option value="today"
+                            <%= filter==="today" ? "selected" : "" %>>
+                            Today
+                        </option>
+
+                        <option value="this_week"
+                            <%= filter==="this_week" ? "selected" : "" %>>
+                            This Week
+                        </option>
+
+                        <option value="this_month"
+                            <%= filter==="this_month" ? "selected" : "" %>>
+                            This Month
+                        </option>
+
+                        <option value="this_year"
+                            <%= filter==="this_year" ? "selected" : "" %>>
+                            This Year
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <input
+                        type="date"
+                        class="form-control"
+                        name="from_date"
+                        value="<%= from_date || '' %>">
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <input
+                        type="date"
+                        class="form-control"
+                        name="to_date"
+                        value="<%= to_date || '' %>">
+
+                </div>
+
+                <div class="col-md-3 d-grid">
+
+                    <button class="btn btn-dark">
+
+                        Apply Filter
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Expense Table -->
+
+<div class="card border-0 shadow rounded-4">
+
+    <div class="card-header bg-white fw-bold">
+
+        <i class="bi bi-receipt me-2"></i>
+
+        Expense Records
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-light">
+
+                <tr>
+
+                    <th>Date</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Payment</th>
+                    <th>Amount</th>
+                    <th class="text-center">Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            <% if(expenses && expenses.length > 0){ %>
+
+                <% expenses.forEach(expense => { %>
+
+                <tr>
+
+                    <td>
+                        <%= new Date(expense.expense_date).toLocaleDateString() %>
+                    </td>
+
+                    <td>
+
+                        <a
+                            href="/user/expenses/<%= expense._id %>"
+                            class="fw-semibold text-decoration-none">
+
+                            <%= expense.title %>
+
+                        </a>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-primary">
+
+                            <%= expense.category %>
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <%= expense.payment_method %>
+
+                    </td>
+
+                    <td class="fw-bold text-danger">
+
+                        ₹<%= Number(expense.amount).toFixed(2) %>
+
+                    </td>
+
+                    <td class="text-center">
+
+                        <a
+                            href="/user/expenses/<%= expense._id %>"
+                            class="btn btn-sm btn-outline-info">
+
+                            <i class="bi bi-eye"></i>
+
+                        </a>
+
+                        <a
+                            href="/user/expenses/edit/<%= expense._id %>"
+                            class="btn btn-sm btn-outline-warning">
+
+                            <i class="bi bi-pencil"></i>
+
+                        </a>
+
+                        <a
+                            href="/user/expenses/delete/<%= expense._id %>"
+                            class="btn btn-sm btn-outline-danger"
+                            onclick="return confirm('Delete this expense?')">
+
+                            <i class="bi bi-trash"></i>
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                <% }) %>
+
+            <% } else { %>
+
+                <tr>
+
+                    <td colspan="6" class="text-center py-5">
+
+                        <i class="bi bi-receipt-cutoff display-5 text-muted"></i>
+
+                        <h5 class="mt-3">
+
+                            No Expenses Found
+
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Start tracking your expenses by adding one.
+
+                        </p>
+
+                        <a href="/user/expenses/create"
+                           class="btn btn-dark">
+
+                            Add Expense
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            <% } %>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<style>
+
+.card{
+    border-radius:18px;
+}
+
+.form-control,
+.form-select{
+    border-radius:10px;
+}
+
+.btn{
+    border-radius:10px;
+}
+
+.table thead th{
+    font-weight:600;
+}
+
+.badge{
+    font-size:.85rem;
+    padding:7px 12px;
+    border-radius:20px;
+}
+
+</style>
